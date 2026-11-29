@@ -2,7 +2,7 @@
 import { Questions } from "./zombies_lib";
 
 function startGame() {
-
+    
 }
 
 function addToQuestionsAsked() {
