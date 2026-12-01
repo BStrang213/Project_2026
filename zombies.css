@@ -1,17 +1,41 @@
+.IMG1 {
+    max-width: 200px;
+    height: 300px;
+    float: left;
+    margin: 3em;
+}
+
+.IMG2 {
+    max-width: 200px;
+    height: 300px;
+    margin: 3em;
+    float: right;
+}
+
 body {
     background-color: #7DF9FF;
-    justify-content: center;
-    align-items: center;
     font-family: 'Times New Roman', Times, serif;
+    align-items: center;
 }
 
 h1 {
     color: #941717;
     font-size: 60px;
-    max-width:max-content;
-    text-align: left;
+    max-width: 1000px;
+    height: 50px;
+    text-align: center;
 }
 
 form {
     font-size: 30px;
+    max-width: 1000px;
+}
+
+#question {
+    text-align: center;
+}
+
+#ans1 {
+    float: left;
+    text-align: left;
 }
