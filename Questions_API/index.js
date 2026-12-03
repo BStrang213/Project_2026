@@ -10,4 +10,4 @@ app.use(express.json());
 app.get('/', (request, response) => {
 	response.json({ info: 'A simple API for handling the requests for the questions program' })
 });
-app.get('/emails', data.getQuestions);
+app.get('/questions', data.getQuestions);
