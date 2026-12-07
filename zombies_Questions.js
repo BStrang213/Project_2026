@@ -1,6 +1,6 @@
 "use strict"
 
-const url = "http://127.0.0.1:5500/";
+const url = "http://127.0.0.1:5500/questions";
 
 const question = document.querySelector("#question");
 const ans1 = document.querySelector("#ans1");
@@ -13,22 +13,32 @@ const congrats = document.querySelector("#congrats");
 const ansQs = document.querySelector("#allQuestions");
 const playAgain = document.querySelector("#playAgain");
 
-function displayQuestion() {
+function getRandomQuestion() {
+    const questionChoice = Math.floor(Math.random() * 15) + 1;
+    return fetch(url, {"id" : questionChoice})
+}
+
+function displayQuestion(questions) {
     ans1.textContent = "";
     ans2.textContent = "";
     ans3.textContent = "";
     ans4.textContent = "";
-
-    fetch(url, )
-
+    const id = getRandomQuestion();
+    question = id.question;
+    ans1.textContent = id.wrong1;
+    ans2.textContent = id.wrong2;
+    ans3.textContent = id.wrong3;
+    ans4.textContent = id.correct;
 }
 
 function finishGame() {
-    if (questionsAns == 15) {
-        
-    }
+    // if (questionsAns == 15) {
+
+    // }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-
+document.addEventListener("DOMContentLoaded", async() => {
+    const response = await fetch(url);
+    const json = await response.json();
+    displayQuestion(json);
 });

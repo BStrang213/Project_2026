@@ -7,10 +7,6 @@ async function readQuestions() {
     return JSON.parse(str);
 }
 
-async function writeQuestions(data) {
-    await writeFile(fileName, JSON.stringify(data));
-}
-
 export async function getQuestions(request, response) {
     const data = await readQuestions();
 }
