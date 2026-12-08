@@ -29,16 +29,23 @@ function displayQuestion(questions) {
     ans2.textContent = id.wrong2;
     ans3.textContent = id.wrong3;
     ans4.textContent = id.correct;
-}
-
-function finishGame() {
-    // if (questionsAns == 15) {
-
-    // }
-}
+}   
 
 document.addEventListener("DOMContentLoaded", async() => {
     const response = await fetch(url);
     const json = await response.json();
     displayQuestion(json);
+
+    const totalCorrect = 0;
+    const totalQuestions = 0;
+
+    for (let i = 0; i < questionsAsked.lenght; i++) {
+        if (question == true) {
+            totalCorrect += 1;
+            totalQuestions += 1;
+        } else {
+            totalQuestions += 1;
+        }
+    }
+    score.textContent = `You have ${totalCorrect} out of ${totalQuestions} totaling __%!!`
 });
