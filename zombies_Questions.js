@@ -39,13 +39,15 @@ document.addEventListener("DOMContentLoaded", async() => {
     const totalCorrect = 0;
     const totalQuestions = 0;
 
-    for (let i = 0; i < questionsAsked.lenght; i++) {
-        if (question == true) {
-            totalCorrect += 1;
-            totalQuestions += 1;
-        } else {
-            totalQuestions += 1;
-        }
+    getElementById("submit").addEventListener("click", async() => {
+        for (let i = 0; i < questionsAsked.lenght; i++) {
+            if (question == true) {
+                totalCorrect += 1;
+                totalQuestions += 1;
+            } else {
+                totalQuestions += 1;
+            }
     }
+    })
     score.textContent = `You have ${totalCorrect} out of ${totalQuestions} totaling __%!!`
 });
